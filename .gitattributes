@@ -1,0 +1,2 @@
+# Preserve byte-based source checksums on every platform.
+* -text

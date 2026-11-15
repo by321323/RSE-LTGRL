@@ -1,0 +1,228 @@
+{
+  "model": "RSE-LTGRL",
+  "model_numerical_equivalence": {
+    "model": "RSE-LTGRL",
+    "device": "cpu",
+    "torch_version": "2.2.1+cpu",
+    "architecture_comparisons": {
+      "PEMS08": {
+        "nodes": 170,
+        "parameters": 1426013,
+        "exact_initial_state": true,
+        "exact_forward": true,
+        "batch": 1,
+        "channels": 128
+      },
+      "PEMS04": {
+        "nodes": 307,
+        "parameters": 1496157,
+        "exact_initial_state": true,
+        "exact_forward": true,
+        "batch": 1,
+        "channels": 128
+      },
+      "PEMS03": {
+        "nodes": 358,
+        "parameters": 1522269,
+        "exact_initial_state": true,
+        "exact_forward": true,
+        "batch": 1,
+        "channels": 128
+      },
+      "PEMS07": {
+        "nodes": 883,
+        "parameters": 1791069,
+        "exact_initial_state": true,
+        "exact_forward": true,
+        "batch": 1,
+        "channels": 128
+      },
+      "METR-LA": {
+        "nodes": 207,
+        "parameters": 1444957,
+        "exact_initial_state": true,
+        "exact_forward": true,
+        "batch": 1,
+        "channels": 128
+      },
+      "PEMS-BAY": {
+        "nodes": 325,
+        "parameters": 1505373,
+        "exact_initial_state": true,
+        "exact_forward": true,
+        "batch": 1,
+        "channels": 128
+      }
+    },
+    "exact_training_predictions": true,
+    "exact_gradients": true,
+    "exact_optimizer_updates": true,
+    "optimizer_steps": 2,
+    "formal_gpu_training_performed": false
+  },
+  "dataset_preprocessing_equivalence": {
+    "datasets": {
+      "PEMS08": {
+        "exact_input_and_target_windows": true,
+        "exact_calendar_channels": true,
+        "exact_offsets": true,
+        "formal_counts": {
+          "train": 10700,
+          "val": 3566,
+          "test": 3567
+        }
+      },
+      "PEMS04": {
+        "exact_input_and_target_windows": true,
+        "exact_calendar_channels": true,
+        "exact_offsets": true,
+        "formal_counts": {
+          "train": 10181,
+          "val": 3394,
+          "test": 3394
+        }
+      },
+      "PEMS03": {
+        "exact_input_and_target_windows": true,
+        "exact_calendar_channels": true,
+        "exact_offsets": true,
+        "formal_counts": {
+          "train": 15711,
+          "val": 5237,
+          "test": 5237
+        }
+      },
+      "PEMS07": {
+        "exact_input_and_target_windows": true,
+        "exact_calendar_channels": true,
+        "exact_offsets": true,
+        "formal_counts": {
+          "train": 16921,
+          "val": 5640,
+          "test": 5640
+        }
+      },
+      "METR-LA": {
+        "exact_input_and_target_windows": true,
+        "exact_calendar_channels": true,
+        "exact_offsets": true,
+        "formal_counts": {
+          "train": 23974,
+          "val": 3425,
+          "test": 6850
+        }
+      },
+      "PEMS-BAY": {
+        "exact_input_and_target_windows": true,
+        "exact_calendar_channels": true,
+        "exact_offsets": true,
+        "formal_counts": {
+          "train": 36465,
+          "val": 5209,
+          "test": 10419
+        }
+      }
+    },
+    "historical_prepared_PEMS08_sample_comparison": true,
+    "flow_split": "60/20/20",
+    "speed_split": "70/10/20",
+    "train_only_normalization": true
+  },
+  "six_dataset_short_pipelines": {
+    "PEMS08": {
+      "status": "passed",
+      "formal_training": false,
+      "epochs": 2,
+      "channels": 8,
+      "shape": [
+        8,
+        170,
+        12
+      ],
+      "gradient_preflight": true,
+      "prediction_alignment": true,
+      "independently_recomputed_metrics": true
+    },
+    "PEMS04": {
+      "status": "passed",
+      "formal_training": false,
+      "epochs": 2,
+      "channels": 8,
+      "shape": [
+        8,
+        307,
+        12
+      ],
+      "gradient_preflight": true,
+      "prediction_alignment": true,
+      "independently_recomputed_metrics": true
+    },
+    "PEMS03": {
+      "status": "passed",
+      "formal_training": false,
+      "epochs": 2,
+      "channels": 8,
+      "shape": [
+        8,
+        358,
+        12
+      ],
+      "gradient_preflight": true,
+      "prediction_alignment": true,
+      "independently_recomputed_metrics": true
+    },
+    "PEMS07": {
+      "status": "passed",
+      "formal_training": false,
+      "epochs": 2,
+      "channels": 8,
+      "shape": [
+        8,
+        883,
+        12
+      ],
+      "gradient_preflight": true,
+      "prediction_alignment": true,
+      "independently_recomputed_metrics": true
+    },
+    "METR-LA": {
+      "status": "passed",
+      "formal_training": false,
+      "epochs": 2,
+      "channels": 8,
+      "shape": [
+        8,
+        207,
+        12
+      ],
+      "gradient_preflight": true,
+      "prediction_alignment": true,
+      "independently_recomputed_metrics": true
+    },
+    "PEMS-BAY": {
+      "status": "passed",
+      "formal_training": false,
+      "epochs": 2,
+      "channels": 8,
+      "shape": [
+        8,
+        325,
+        12
+      ],
+      "gradient_preflight": true,
+      "prediction_alignment": true,
+      "independently_recomputed_metrics": true
+    }
+  },
+  "resume": {
+    "exact_model_after_resume": true,
+    "exact_optimizer_after_resume": true,
+    "exact_rng_after_resume": true,
+    "exact_batch_order_after_resume": true,
+    "interrupted_epoch": 1,
+    "resumed_through_epoch": 2,
+    "completed_runs_skipped": true
+  },
+  "final_export_metadata_checked": true,
+  "formal_gpu_training_performed": false
+}

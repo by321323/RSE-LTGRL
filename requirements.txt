@@ -1,0 +1,5 @@
+# Keep the existing CUDA-enabled PyTorch environment when available.
+numpy>=1.20,<2
+pandas>=1.3,<3
+torch>=2.1,<3
+# Optional only for reading external H5 files: tables

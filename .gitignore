@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+runs/
+data/raw/*.npz
+data/raw/*.h5
+*.pth
+*.pt
+*.zip
+*.tmp
+.running.lock
+.DS_Store

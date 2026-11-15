@@ -1,0 +1,39 @@
+{
+  "model": "RSE-LTGRL",
+  "modules": {
+    "shared_operators": "a9075186abc0e0de93c13fbfcd25dd796350ea7fb699b561079d0db7dd7415ce",
+    "directional_relational_state": "aa90cefc76e7c4712a18e1ddf377b8b927fdf45e915fc746ec40fdbc3c2ae388",
+    "trajectory_aggregation": "b86225ab5c64479475b6b4aef7059add7ea470f1bc333d9188229107b1b14152",
+    "transformation_refinement": "41737d7aa2fdf76c58a2c31ae25ddca8ee365f477cc3b89bcabf6c80c0061ffe",
+    "complete_model_reference": "a98af034eb30fbcfe92a2ddf021092d58692464f3ffb6a1f411f6917a5ff728b"
+  },
+  "source_acknowledgements": "THIRD_PARTY_NOTICES.md",
+  "checkpoint_tensor_names_preserved": true,
+  "computational_equivalence_verified": true,
+  "datasets": {
+    "PEMS08": {
+      "file": "data/raw/PEMS08.npz",
+      "sha256": "e1d03ce74e9fb79149e6e7c37c680214822c4a285baa2f42278cacabcd25c075"
+    },
+    "PEMS04": {
+      "file": "data/raw/PEMS04.npz",
+      "sha256": "95a3c9b720fffdb85f0330d09bfab41b0b3cad0ca86c0d7d5f3accacb4ac999a"
+    },
+    "PEMS03": {
+      "file": "data/raw/PEMS03.npz",
+      "sha256": "34859517425eded66a0014db63de54b95d0428c38890741a1710ed4d3b043de8"
+    },
+    "PEMS07": {
+      "file": "data/raw/PEMS07.npz",
+      "sha256": "a07887e610aa986276209bc9384d14ed7858fdcad1ded67f53dca19eb828600b"
+    },
+    "METR-LA": {
+      "file": "data/raw/metr-la.npz",
+      "sha256": "4f0f6ee9376789b884430717e7f30e2461d5db936769920c6acfb79b07c2129c"
+    },
+    "PEMS-BAY": {
+      "file": "data/raw/pems-bay.npz",
+      "sha256": "21adc3fd8e7715e945d3d4fd305fd46c37dac41f3497a493334c987012175cf9"
+    }
+  }
+}

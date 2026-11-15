@@ -1,0 +1,25 @@
+{
+  "model": "RSE-LTGRL",
+  "seed": 6666,
+  "order": ["PEMS08", "PEMS04", "PEMS03", "PEMS07", "METR-LA", "PEMS-BAY"],
+  "training": {
+    "channels": 128,
+    "batch_size": 64,
+    "epochs": 500,
+    "min_epochs": 300,
+    "es_patience": 100,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.1,
+    "rank": 16,
+    "print_every": 50
+  },
+  "datasets": {
+    "PEMS08": {"nodes": 170, "steps": 17856, "kind": "flow", "raw": "PEMS08.npz", "train_fraction": 0.6, "test_fraction": 0.2, "batch_size": 64},
+    "PEMS04": {"nodes": 307, "steps": 16992, "kind": "flow", "raw": "PEMS04.npz", "train_fraction": 0.6, "test_fraction": 0.2, "batch_size": 64},
+    "PEMS03": {"nodes": 358, "steps": 26208, "kind": "flow", "raw": "PEMS03.npz", "train_fraction": 0.6, "test_fraction": 0.2, "batch_size": 64},
+    "PEMS07": {"nodes": 883, "steps": 28224, "kind": "flow", "raw": "PEMS07.npz", "train_fraction": 0.6, "test_fraction": 0.2, "batch_size": 32},
+    "METR-LA": {"nodes": 207, "steps": 34272, "kind": "speed", "raw": "metr-la.npz", "train_fraction": 0.7, "test_fraction": 0.2, "batch_size": 64},
+    "PEMS-BAY": {"nodes": 325, "steps": 52116, "kind": "speed", "raw": "pems-bay.npz", "train_fraction": 0.7, "test_fraction": 0.2, "batch_size": 64}
+  }
+}
