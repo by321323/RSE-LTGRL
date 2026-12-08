@@ -17,20 +17,22 @@ class TransformationGate(nn.Module):
 
 
 class TASE(nn.Module):
-    def __init__(self, spatial_operators, channels, rank=16):
+    def __init__(self, channels, num_nodes, dropout, rank=16):
         super().__init__()
-        for name, module in spatial_operators.named_children():
-            self.add_module(name, module)
-        self.register_parameter('weight', spatial_operators.weight)
+        self.spatial_attention = nn.MultiheadAttention(
+            channels, num_heads=2, dropout=dropout, batch_first=True
+        )
+        self.normalize = nn.LayerNorm(channels)
+        self.transform = nn.Sequential(nn.Conv2d(channels, channels, 1), nn.GELU())
+        self.weight = nn.Parameter(torch.ones(channels, num_nodes, 1))
         self.gate = TransformationGate(channels, rank)
+        self.dropout = nn.Dropout(dropout)
 
     def forward(self, inputs):
-        x = self.glu1(inputs) + inputs
-        x = self.dyt1(x)
-        x = x + self.dgcn(x)
-        previous = self.dropout1(x)
-        transformed = self.glu2(previous) + previous
+        nodes = inputs.squeeze(-1).transpose(1, 2)
+        messages, _ = self.spatial_attention(nodes, nodes, nodes, need_weights=False)
+        context = self.normalize(nodes + messages)
+        previous = self.dropout(context.transpose(1, 2).unsqueeze(-1))
+        transformed = previous + self.transform(previous)
         gate = self.gate(transformed, previous)
-        weighted = transformed * self.weight
-        refined = weighted * gate + transformed
-        return self.dropout2(self.dyt2(refined))
+        return self.dropout(transformed + transformed * self.weight * gate)

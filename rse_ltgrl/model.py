@@ -1,9 +1,6 @@
 """The complete RSE-LTGRL model; no competing-model training variants."""
-import torch
 from torch import nn
 from .drse import RelationalForecastPath
-from .ltgta import LTGTA
-from .tase import TASE
 
 
 class RSELTGRL(nn.Module):
@@ -19,12 +16,7 @@ class RSELTGRL(nn.Module):
             device, input_dim, channels, num_nodes, input_len, output_len, dropout,
             num_regimes=8, relation_dim=32, horizon_dim=16,
             transition_gate_bias=-2., horizon_gate_bias=-2.,
-            disable_relation=False, duration_enabled=True, horizon_only_control=False)
-        # Keep initialization RNG and checkpoint tensor names compatible.
-        with torch.random.fork_rng(devices=[]):
-            self.net.tconv = LTGTA(self.net.tconv, channels, rank)
-        with torch.random.fork_rng(devices=[]):
-            self.net.SpatialBlock = TASE(self.net.SpatialBlock, 2 * channels, rank)
+            disable_relation=False, duration_enabled=True, horizon_only_control=False, rank=rank)
 
     def forward(self, history_data):
         """Map standardized [batch, 3, sensors, 12] to [batch, 12, sensors, 1]."""

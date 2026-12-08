@@ -6,7 +6,6 @@ import torch
 from suite_io import read, write, verify_sources
 from rse_ltgrl import data as util
 from rse_ltgrl.device import resolve_device
-from rse_ltgrl.optimizer import Ranger
 from rse_ltgrl.training import build_model, seed_everything, batch_tensors, legacy_validation
 
 
@@ -35,7 +34,9 @@ def run(job):
         assert torch.equal(prediction, model(altered))
         raw = data['scaler'].inverse_transform(prediction.transpose(1, 3))
         torch.testing.assert_close(util.MAE_torch(raw, targets, 0), torch.abs(raw - targets)[targets > 0].mean())
-    optimizer = Ranger(model.parameters(), lr=.001, weight_decay=.0001)
+    optimizer = torch.optim.AdamW(
+        model.parameters(), lr=job['learning_rate'], weight_decay=job['weight_decay']
+    )
     gradients = {}
     for step in range(2):
         model.train()

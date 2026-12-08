@@ -157,8 +157,11 @@ def WMAPE_torch(pred, true, mask_value=None):
 
 
 def metric(pred, real):
-    mae = MAE_torch(pred, real, 0.0).item()
-    mape = MAPE_torch(pred, real, 0.0).item()
-    wmape = WMAPE_torch(pred, real, 0.0).item()
-    rmse = RMSE_torch(pred, real, 0.0).item()
+    pred, real = _masked_values(pred, real, 0.0)
+    error = real - pred
+    absolute_error = error.abs()
+    mae = absolute_error.mean().item()
+    mape = (absolute_error / real).mean().item()
+    rmse = error.square().mean().sqrt().item()
+    wmape = (absolute_error.sum() / real.abs().sum()).item()
     return mae, mape, rmse, wmape

@@ -2,16 +2,14 @@
 
 RSE-LTGRL（关系状态演化与局部轨迹引导的表示学习）用于多步交通流预测。
 
-## 下载与运行
+当前实现包含 DRSE、LTGTA 和 TASE，使用 PyTorch 的卷积、注意力和 AdamW 完成编码与训练。论文实验对应的源码与数据归档见 [paper 发布页](https://github.com/by321323/RSE-LTGRL/releases/tag/paper)。
 
-从 [发布页](https://github.com/by321323/RSE-LTGRL/releases/latest) 下载 `RSE-LTGRL.zip`。压缩包中的 `data/raw/` 包含 PeMS03、PeMS04、PeMS07、PeMS08、METR-LA 和 PEMS-BAY。
+## 运行
 
-解压后，在项目目录下使用已配置 PyTorch 和 CUDA 的 Python 环境运行。
+安装 [环境依赖](requirements.txt)，按 [数据说明](data/README.md) 准备输入文件。
 
 ```bash
-python run.py --device cuda:0
+python run.py --device cpu --datasets PEMS08 --raw-dir data/raw --smoke-test
 ```
 
-如果通过 Git 克隆仓库，请先把压缩包中的 `data/raw/` 复制到仓库的同名目录。
-
-[环境依赖](requirements.txt) · [实验配置](configs/datasets.json) · [验证说明](verification/README.md) · [来源说明](THIRD_PARTY_NOTICES.md)
+完整训练使用 `--device cuda:0` 并去掉 `--smoke-test`。见 [实验配置](configs/datasets.json) 和 [验证说明](verification/README.md)。

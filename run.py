@@ -107,7 +107,9 @@ def execute(args):
     sources = verify_sources()
     datasets = args.datasets
     raw_dir = args.raw_dir.resolve()
-    output = (args.output_root or ROOT / 'runs' / ('RSE-LTGRL-smoke' if args.smoke_test else 'RSE-LTGRL-seed6666')).resolve()
+    output = (args.output_root or ROOT / 'runs' / (
+        'RSE-LTGRL-standalone-smoke' if args.smoke_test else 'RSE-LTGRL-standalone'
+    )).resolve()
     if within(ROOT, output) or within(output, ROOT / 'rse_ltgrl') or within(output, raw_dir) or within(raw_dir, output):
         raise ValueError('Output must be separate from source code and raw data')
     raw_files = {}

@@ -17,7 +17,6 @@ from .evaluation import evaluate_split
 from .model import RSELTGRL
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from suite_io import validate_job
-from .optimizer import Ranger
 from .runtime import atomic_save, load_own_state, restore_rng, rng_state
 
 def seed_everything(seed):
@@ -96,7 +95,9 @@ def run(job, stop_after_epoch=None):
     (output / 'model_summary.json').write_text(json.dumps(parameters, indent=2), encoding='utf8')
     logger.info('Parameters total=%d extra=%d; RSE-LTGRL complete model', parameters['total_parameters'], parameters['additional_parameters'])
     (last_path, best_path) = (output / 'last_training_state.pth', output / 'best_model.pth')
-    optimizer = Ranger(model.parameters(), lr=job['learning_rate'], weight_decay=job['weight_decay'])
+    optimizer = torch.optim.AdamW(
+        model.parameters(), lr=job['learning_rate'], weight_decay=job['weight_decay']
+    )
     (first_epoch, best_val, best_epoch, stale) = (1, float('inf'), None, 0)
     (rows, train_times, best_state) = ([], [], None)
     if last_path.exists():
@@ -105,7 +106,6 @@ def run(job, stop_after_epoch=None):
             raise RuntimeError('Resume protocol/variant mismatch; use the original settings or new folder')
         model.load_state_dict(saved['model'], strict=True)
         optimizer.load_state_dict(saved['optimizer'])
-        optimizer.radam_buffer = saved['optimizer_extra']['radam_buffer']
         (rows, train_times) = (saved['rows'], saved['train_times'])
         pd.DataFrame(rows).to_csv(output / 'train.csv', index=False)
         (best_val, best_epoch, stale) = (saved['best_val'], saved['best_epoch'], saved['stale'])
@@ -167,7 +167,7 @@ def run(job, stop_after_epoch=None):
             atomic_save(best_state, best_path)
         else:
             stale += 1
-        atomic_save({'epoch': epoch, 'variant': job['variant'], 'protocol_id': job['protocol_id'], 'model': model.state_dict(), 'optimizer': optimizer.state_dict(), 'optimizer_extra': {'radam_buffer': optimizer.radam_buffer}, 'best_model': best_state, 'best_val': best_val, 'best_epoch': best_epoch, 'stale': stale, 'rows': rows, 'train_times': train_times, 'train_indices': data['train_loader'].indices.copy(), 'rng': rng_state()}, last_path)
+        atomic_save({'epoch': epoch, 'variant': job['variant'], 'protocol_id': job['protocol_id'], 'model': model.state_dict(), 'optimizer': optimizer.state_dict(), 'best_model': best_state, 'best_val': best_val, 'best_epoch': best_epoch, 'stale': stale, 'rows': rows, 'train_times': train_times, 'train_indices': data['train_loader'].indices.copy(), 'rng': rng_state()}, last_path)
         pd.DataFrame(rows).to_csv(output / 'train.csv', index=False)
         logger.info('Epoch %03d | train %.5f | val padded %.5f | best %.5f at %d | skip zero train/val %d/%d | %.2fs', epoch, means[0], padded_mae, best_val, best_epoch, skipped_train_batches, skipped_val_batches, seconds)
         if stop_after_epoch and epoch >= stop_after_epoch:

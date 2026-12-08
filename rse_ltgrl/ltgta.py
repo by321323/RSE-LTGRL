@@ -22,12 +22,16 @@ class TrajectoryGate(nn.Module):
 
 
 class LTGTA(nn.Module):
-    def __init__(self, temporal_convolution, channels, rank=16):
+    def __init__(self, channels, dropout, rank=16):
         super().__init__()
-        self.conv = temporal_convolution.conv
-        self.relu = temporal_convolution.relu
-        self.dropout = temporal_convolution.dropout
-        self.tcn = temporal_convolution.tcn
+        self.tcn = nn.Sequential(*(
+            nn.Sequential(
+                nn.Conv2d(channels, channels, kernel_size=(1, 4)),
+                nn.ReLU(),
+                nn.Dropout(dropout),
+            )
+            for _ in range(4)
+        ))
         self.gate = TrajectoryGate(channels, rank)
 
     def forward(self, history):
