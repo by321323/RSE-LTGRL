@@ -8,4 +8,4 @@ The Ranger optimizer in `rse_ltgrl/optimizer.py` is retained from the supplied e
 
 The raw PeMS archives are copied from the supplied four-dataset package. The two raw speed archives are copied from the supplied METR-LA/PEMS-BAY package; they preserve the original measurements, timestamps and sensor order. Raw-file checksums are recorded in `data/raw_manifest.json`.
 
-The release reorganizes and renames code, exposes the full RSE-LTGRL model, unifies six-dataset orchestration, and retains the existing model computations, dataset-specific defaults and missing-target fix. Source checksums and numerical compatibility verification are recorded with the release.
+The release reorganizes and renames code, exposes the full RSE-LTGRL model, unifies six-dataset orchestration, and retains the existing model computations, dataset-specific defaults and missing-target fix. Source checksums are listed in `source_lock.json`.

@@ -93,4 +93,4 @@ RSE-LTGRL/
 
 包只运行 RSE-LTGRL 完整模型。通用算子和优化器的来源记录集中在 `THIRD_PARTY_NOTICES.md`。
 
-沿用现有 Python/PyTorch/NumPy/pandas 环境即可。只有直接读取外部 H5 时才需要 PyTables；附带的 NPZ 不需要该依赖。本机核验范围见 `verification/release_checks.json`，完整 GPU 训练由上述正式命令执行。
+沿用现有 Python/PyTorch/NumPy/pandas 环境即可。只有直接读取外部 H5 时才需要 PyTables；附带的 NPZ 不需要该依赖。完整训练和评估结果会在运行后写入本地。
